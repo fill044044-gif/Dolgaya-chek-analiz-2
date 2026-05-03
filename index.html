@@ -1,0 +1,565 @@
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>PRO-презентация: антикризисный перезапуск пекарни | интерактивные графики</title>
+  <!-- Chart.js CDN для наглядной визуализации данных -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --card2: #20242d;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #f59e0b;
+      --danger: #ef4444;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --line: rgba(255,255,255,0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #252935 0%, #0f1115 45%, #07080a 100%);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.45;
+      padding: 28px 24px;
+    }
+
+    .deck {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .slide {
+      background: linear-gradient(145deg, rgba(23,26,33,0.98), rgba(12,14,18,0.96));
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      margin-bottom: 40px;
+      padding: 48px 52px;
+      position: relative;
+      backdrop-filter: blur(2px);
+      box-shadow: 0 28px 60px rgba(0,0,0,0.5);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .slide:hover {
+      box-shadow: 0 32px 70px rgba(0,0,0,0.65);
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      right: -120px;
+      top: -140px;
+      background: radial-gradient(circle, rgba(245,158,11,0.22), transparent 70%);
+      pointer-events: none;
+      border-radius: 50%;
+    }
+
+    .kicker {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    h1 {
+      font-size: 54px;
+      line-height: 1.08;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #fff 60%, #f59e0b);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    h2 {
+      font-size: 38px;
+      margin-bottom: 28px;
+      border-left: 4px solid var(--accent);
+      padding-left: 20px;
+    }
+    h3 {
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+    p, li {
+      color: var(--muted);
+      font-size: 18px;
+    }
+    .big-statement {
+      font-size: 28px;
+      line-height: 1.3;
+      font-weight: 800;
+      margin: 28px 0 16px;
+      padding: 12px 0;
+    }
+    .accent { color: var(--accent); }
+    .danger { color: var(--danger); }
+    .green { color: var(--green); }
+    .blue { color: var(--blue); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin: 28px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin: 28px 0;
+    }
+
+    .card {
+      background: linear-gradient(135deg, rgba(32,36,45,0.8), rgba(20,23,31,0.9));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      transition: all 0.2s;
+    }
+    .card:hover {
+      border-color: rgba(245,158,11,0.4);
+    }
+    .metric {
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    .label {
+      color: var(--muted);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    ul, .card ul {
+      margin-top: 12px;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 10px;
+      font-size: 17px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 28px 0;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    th {
+      background: rgba(245,158,11,0.12);
+      color: #fbbf24;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+    }
+    td {
+      color: #e2e8f0;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 18px;
+      margin: 28px 0;
+    }
+    .phase {
+      border-left: 4px solid var(--accent);
+      background: rgba(255,255,255,0.03);
+      padding: 18px 16px;
+      border-radius: 20px;
+    }
+    .phase strong {
+      font-size: 20px;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .decision {
+      background: linear-gradient(135deg, rgba(34,197,94,0.12), rgba(245,158,11,0.1));
+      border: 1px solid rgba(245,158,11,0.5);
+      border-radius: 36px;
+      padding: 32px;
+      font-size: 26px;
+      font-weight: 800;
+      text-align: center;
+      margin: 28px 0;
+    }
+
+    .note {
+      background: rgba(239,68,68,0.12);
+      border-left: 5px solid var(--danger);
+      padding: 18px 24px;
+      border-radius: 20px;
+      color: #fecaca;
+      font-size: 17px;
+      margin-top: 20px;
+    }
+
+    .footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #5a5f73;
+    }
+
+    canvas {
+      max-height: 280px;
+      width: 100%;
+      margin-top: 16px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 24px;
+      padding: 8px;
+    }
+
+    .chart-container {
+      background: rgba(10,12,18,0.6);
+      border-radius: 24px;
+      padding: 12px;
+      margin: 20px 0;
+    }
+
+    @media (max-width: 800px) {
+      .slide { padding: 28px 24px; }
+      h1 { font-size: 40px; }
+      h2 { font-size: 30px; }
+      .grid, .grid-3, .timeline { grid-template-columns: 1fr; gap: 16px; }
+      .metric { font-size: 34px; }
+    }
+
+    @media print {
+      body { background: #0f1115; padding: 0; }
+      .slide { break-inside: avoid; page-break-after: always; box-shadow: none; margin: 0; border-radius: 0; }
+      .chart-container canvas { max-height: 180px; }
+      .slide::before { display: none; }
+      .footer { position: relative; }
+    }
+  </style>
+</head>
+<body>
+<main class="deck">
+
+  <!-- Слайд 1: Обложка -->
+  <section class="slide">
+    <div class="kicker">PRO-анализ / сеть пекарен «С пылу с жару»</div>
+    <h1>Антикризисный перезапуск пекарни<br>в Давыдовском</h1>
+    <p>Кострома, 2026 год. Управленческая презентация по решению: развивать, оптимизировать, менять формат или закрывать точку.</p>
+    <div class="big-statement">Главная гипотеза: точка не умерла. Она потеряла управление, трафик и экономическую дисциплину.</div>
+    <div class="footer"><span>3 мая 2026</span><span>Стратегия на 90 дней</span></div>
+  </section>
+
+  <!-- Слайд 2: Диагноз -->
+  <section class="slide">
+    <div class="kicker">01 / Диагноз</div>
+    <h2>Короткий вывод</h2>
+    <div class="decision">✅ Точку не закрывать сразу. Не переводить немедленно в формат реализации. Запустить 90-дневный управленческий перезапуск.</div>
+    <div class="grid">
+      <div class="card"><h3 class="danger">⚠️ Проблема</h3><p>Точка работает около нуля и стала чувствительной к любому падению выручки.</p></div>
+      <div class="card"><h3 class="green">📈 Потенциал</h3><p>Локация у остановки и спальный район дают шанс вернуть частоту покупок.</p></div>
+      <div class="card"><h3 class="accent">⚠️ Риск</h3><p>Сокращение ФОТ без роста продаж может ухудшить сервис, витрину и свежесть.</p></div>
+      <div class="card"><h3 class="blue">🎯 Решение</h3><p>Одновременно разгонять выручку и чистить экономику точки.</p></div>
+    </div>
+    <div class="footer"><span>Диагноз</span><span>01</span></div>
+  </section>
+
+  <!-- Слайд 3: финансовая динамика + график сравнения -->
+  <section class="slide">
+    <div class="kicker">02 / Финансовая динамика</div>
+    <h2>Что произошло с точкой</h2>
+    <div class="grid-3">
+      <div class="card"><div class="metric danger">−3 000</div><div class="label">потеря чеков / месяц</div></div>
+      <div class="card"><div class="metric green">+30 ₽</div><div class="label">средний чек вырос</div></div>
+      <div class="card"><div class="metric danger">31→38%</div><div class="label">ФОТ стал тяжёлым</div></div>
+    </div>
+    <div class="chart-container">
+      <canvas id="financialBars" width="400" height="220" style="max-width:100%; height:auto;"></canvas>
+    </div>
+    <table>
+      <tr><th>Показатель</th><th>Раньше</th><th>Сейчас</th><th>Вывод</th></tr>
+      <tr><td>Количество чеков</td><td>~14 500</td><td>~11 200</td><td class="danger">потеря частоты</td></tr>
+      <tr><td>Средний чек</td><td>135 ₽</td><td>172 ₽</td><td class="green">рост есть</td></tr>
+      <tr><td>ФОТ (% выручки)</td><td>26%</td><td>34%</td><td class="danger">перегруз</td></tr>
+      <tr><td>Себестоимость</td><td>36%</td><td>41%</td><td class="danger">нужен разбор SKU</td></tr>
+    </table>
+    <div class="footer"><span>Финансовая динамика</span><span>02</span></div>
+  </section>
+
+  <!-- Слайд 4: причины -->
+  <section class="slide">
+    <div class="kicker">03 / Главная причина</div>
+    <h2>Проблема не только в ФОТ</h2>
+    <p>Высокий ФОТ — симптом. Реальная причина глубже: точка потеряла поток, частоту покупок и управляемость продаж.</p>
+    <div class="grid">
+      <div class="card"><h3>Симптомы</h3><ul><li>ФОТ высокий (34%)</li><li>Прибыль около нуля</li><li>Себестоимость нестабильна</li></ul></div>
+      <div class="card"><h3>Корневые причины</h3><ul><li>Нет активного маркетинга</li><li>Нет ежедневного управления витриной</li><li>Нет системы допродажи</li></ul></div>
+    </div>
+    <div class="note">📌 Если просто убрать производство, можно не вылечить бизнес, а уменьшить его до слабой точки реализации.</div>
+    <div class="footer"><span>Причинно-следственная логика</span><span>03</span></div>
+  </section>
+
+  <!-- Слайд 5: главные пожиратели + визуализация потенциала -->
+  <section class="slide">
+    <div class="kicker">04 / Где теряются деньги</div>
+    <h2>Три главных пожирателя прибыли</h2>
+    <div class="grid-3">
+      <div class="card"><h3 class="danger">💰 ФОТ</h3><div class="metric">100–180 тыс</div><p>потенциал улучшения в месяц через графики и контроль</p></div>
+      <div class="card"><h3 class="danger">🥖 Себестоимость</h3><div class="metric">120–200 тыс</div><p>оптимизация рецептур, ABC-анализ</p></div>
+      <div class="card"><h3 class="danger">📉 Недовыручка</h3><div class="metric">300–500 тыс</div><p>возврат чеков, комбо, витрина</p></div>
+    </div>
+    <div class="chart-container">
+      <canvas id="profitLeakChart" width="400" height="200"></canvas>
+    </div>
+    <div class="big-statement">Главный резерв — вернуть точке ежедневную причину для визита, а не только экономить.</div>
+    <div class="footer"><span>Потери</span><span>04</span></div>
+  </section>
+
+  <!-- Слайд 6: Unit-экономика -->
+  <section class="slide">
+    <div class="kicker">05 / Unit economics</div>
+    <h2>Формула прибыли точки</h2>
+    <div class="card" style="text-align:center">
+      <div class="big-statement" style="font-size:26px">Прибыль = кол-во чеков × средний чек × валовая маржа − ФОТ − постоянные расходы</div>
+    </div>
+    <div class="grid-3">
+      <div class="card"><h3>Рычаг 1</h3><p>Вернуть количество чеков (утро, остановка, вечер)</p></div>
+      <div class="card"><h3>Рычаг 2</h3><p>Поднять средний чек через допродажу и комбо-наборы</p></div>
+      <div class="card"><h3>Рычаг 3</h3><p>Снизить ФОТ + себестоимость без убийства УТП</p></div>
+    </div>
+    <div class="footer"><span>Unit-экономика</span><span>05</span></div>
+  </section>
+
+  <!-- Слайд 7: цели на 90 дней -->
+  <section class="slide">
+    <div class="kicker">06 / Цели на 90 дней</div>
+    <h2>Куда должна прийти точка к 3 августа</h2>
+    <table>
+      <tr><th>Уровень</th><th>Выручка / мес</th><th>ФОТ</th><th>Себестоимость</th><th>Прибыль</th></tr>
+      <tr><td>Минимум</td><td>2,2–2,3 млн ₽</td><td>27–28%</td><td>35–36%</td><td>200–300 тыс</td></tr>
+      <tr><td>Норма</td><td>2,4–2,6 млн ₽</td><td>25–26%</td><td>34–35%</td><td>350–500 тыс</td></tr>
+      <tr><td>Сильный результат</td><td>2,7 млн ₽+</td><td>≤25%</td><td>≤34%</td><td>500–700 тыс</td></tr>
+    </table>
+    <div class="note">🎯 Управленческая цель, достижимая при ежедневном контроле и активных продажах.</div>
+    <div class="footer"><span>Целевые KPI</span><span>06</span></div>
+  </section>
+
+  <!-- Слайд 8: сценарии -->
+  <section class="slide">
+    <div class="kicker">07 / Сценарии</div>
+    <h2>Четыре варианта решения</h2>
+    <div class="grid">
+      <div class="card"><h3 class="blue">1. Оптимизация</h3><p>ФОТ, графики, себестоимость → +200–350 тыс ₽/мес</p></div>
+      <div class="card"><h3 class="green">2. Разгон</h3><p>Маркетинг, витрина, комбо → +300–600 тыс ₽/мес</p></div>
+      <div class="card"><h3 class="accent">3. Точка реализации</h3><p>Риск падения качества и трафика</p></div>
+      <div class="card"><h3 class="danger">4. Закрытие</h3><p>Только если за 90 дней нет выхода на 150–200 тыс ₽ прибыли</p></div>
+    </div>
+    <div class="footer"><span>Сценарный анализ</span><span>07</span></div>
+  </section>
+
+  <!-- Слайд 9: Май план -->
+  <section class="slide">
+    <div class="kicker">08 / Май</div>
+    <h2>3–31 мая: вернуть движение</h2>
+    <div class="timeline">
+      <div class="phase"><strong>3–7 мая</strong><span>Диагностика по часам</span></div>
+      <div class="phase"><strong>8–14 мая</strong><span>Перезапуск витрины + комбо</span></div>
+      <div class="phase"><strong>15–23 мая</strong><span>Работа с остановкой, район</span></div>
+      <div class="phase"><strong>24–31 мая</strong><span>Оценка эффекта, корректировка</span></div>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="metric">12 500+</div><div class="label">чеков в мае</div></div>
+      <div class="card"><div class="metric">180–185 ₽</div><div class="label">целевой средний чек</div></div>
+      <div class="card"><div class="metric">2,25 млн ₽</div><div class="label">выручка мая (цель)</div></div>
+    </div>
+    <div class="footer"><span>План мая</span><span>08</span></div>
+  </section>
+
+  <!-- Слайд 10: Июнь -->
+  <section class="slide">
+    <div class="kicker">09 / Июнь</div>
+    <h2>Июнь: почистить экономику</h2>
+    <ul>
+      <li>Пересобрать графики по часам продаж.</li>
+      <li>KPI смены: выручка, чеки, средний чек, допродажа.</li>
+      <li>ABC-анализ ассортимента, убрать убыточные позиции.</li>
+      <li>Снизить списания, контроль остатков.</li>
+    </ul>
+    <div class="grid-3">
+      <div class="card"><div class="metric">2,4 млн ₽</div><div class="label">цель выручки</div></div>
+      <div class="card"><div class="metric">≤27%</div><div class="label">целевой ФОТ</div></div>
+      <div class="card"><div class="metric">280–400 тыс</div><div class="label">целевая прибыль</div></div>
+    </div>
+    <div class="footer"><span>План июня</span><span>09</span></div>
+  </section>
+
+  <!-- Слайд 11: Июль -->
+  <section class="slide">
+    <div class="kicker">10 / Июль — 3 августа</div>
+    <h2>Закрепить новую модель</h2>
+    <div class="grid">
+      <div class="card"><h3>Продажи</h3><p>Масштабировать комбо, удерживать утро/вечер</p></div>
+      <div class="card"><h3>Экономика</h3><p>ФОТ 25-26%, себестоимость 34-35%</p></div>
+      <div class="card"><h3>Управление</h3><p>Ежедневная доска, ответственный за точку</p></div>
+      <div class="card"><h3>Решение</h3><p>Если KPI достигнуты → развивать, иначе пересмотр формата</p></div>
+    </div>
+    <div class="footer"><span>Закрепление</span><span>10</span></div>
+  </section>
+
+  <!-- Слайд 12: Локальный маркетинг -->
+  <section class="slide">
+    <div class="kicker">11 / Маркетинг</div>
+    <h2>Локальный маркетинг — ежедневная система</h2>
+    <div class="grid">
+      <div class="card"><h3>🌅 Утро</h3><p>Кофе + свежая выпечка, быстрая покупка</p></div>
+      <div class="card"><h3>☀️ День</h3><p>Сытный перекус, обеденный набор</p></div>
+      <div class="card"><h3>🌙 Вечер</h3><p>Пироги и наборы домой</p></div>
+      <div class="card"><h3>🏘️ Район</h3><p>«Мы обновили пекарню» — возврат соседей</p></div>
+    </div>
+    <div class="note">📢 Маркетинг — не посты в соцсетях, а причины зайти в конкретное время.</div>
+    <div class="footer"><span>Локальный маркетинг</span><span>11</span></div>
+  </section>
+
+  <!-- Слайд 13: витрина -->
+  <section class="slide">
+    <div class="kicker">12 / Витрина</div>
+    <h2>Витрина должна продавать</h2>
+    <table>
+      <tr><th>Время</th><th>Задача витрины</th><th>Фокус-продукты</th></tr>
+      <tr><td>Утро</td><td>Быстрая покупка</td><td>Кофе, слойки, пирожки</td></tr>
+      <tr><td>День</td><td>Сытность</td><td>Обеденные связки, горячее</td></tr>
+      <tr><td>Вечер</td><td>Покупка домой</td><td>Пироги, семейные наборы</td></tr>
+    </table>
+    <div class="big-statement">За 5 секунд гость должен понять: выгодно, свежо и зачем зайти сейчас.</div>
+    <div class="footer"><span>Витрина</span><span>12</span></div>
+  </section>
+
+  <!-- Слайд 14: касса + допродажа -->
+  <section class="slide">
+    <div class="kicker">13 / Касса</div>
+    <h2>Касса = допродажа</h2>
+    <div class="grid">
+      <div class="card"><h3>❌ Плохо</h3><p>«Вам что-нибудь ещё?» — слабая фраза</p></div>
+      <div class="card"><h3>✅ Хорошо</h3><p>«К кофе добавить слойку по акции?» / «Набор из трёх пирожков выгоднее»</p></div>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="metric">+10 ₽</div><div class="label">к среднему чеку</div></div>
+      <div class="card"><div class="metric">12 000 чеков</div><div class="label">в месяц</div></div>
+      <div class="card"><div class="metric green">+120 тыс ₽</div><div class="label">выручки в месяц</div></div>
+    </div>
+    <div class="footer"><span>Допродажа</span><span>13</span></div>
+  </section>
+
+  <!-- Слайд 15: управленческая доска -->
+  <section class="slide">
+    <div class="kicker">14 / Управление</div>
+    <h2>Ежедневная доска контроля</h2>
+    <table>
+      <tr><th>Показатель</th><th>План</th><th>Действие при отклонении</th></tr>
+      <tr><td>Выручка</td><td>80 000 ₽/день</td><td>разбор часов, активация оффера</td></tr>
+      <tr><td>Чеки</td><td>450+</td><td>работа с трафиком, уличный промо</td></tr>
+      <tr><td>Средний чек</td><td>185 ₽</td><td>допродажа, комбо-предложения</td></tr>
+      <tr><td>Списания</td><td>≤0,7%</td><td>коррекция графика выпечки</td></tr>
+    </table>
+    <div class="note">📋 Без ежедневного контроля через 2–3 недели точка вернётся в старую «нулевую» модель.</div>
+    <div class="footer"><span>Контроль</span><span>14</span></div>
+  </section>
+
+  <!-- Слайд 16: условия закрытия -->
+  <section class="slide">
+    <div class="kicker">15 / Условия закрытия</div>
+    <h2>Когда закрытие рационально</h2>
+    <ul>
+      <li>Выручка ниже 2,0 млн ₽ после 90 дней.</li>
+      <li>ФОТ стабильно выше 30%.</li>
+      <li>Себестоимость выше 38% без объективной причины.</li>
+      <li>Количество чеков не растёт.</li>
+      <li>Прибыль операционная &lt; 150 тыс ₽.</li>
+    </ul>
+    <div class="decision">Закрытие — не стартовое решение, а финальное после проверки потенциала цифрами.</div>
+    <div class="footer"><span>Критерии выхода</span><span>15</span></div>
+  </section>
+
+  <!-- Слайд 17: финальный вердикт -->
+  <section class="slide">
+    <div class="kicker">16 / Финальный вердикт</div>
+    <h2>Решение собственника</h2>
+    <div class="decision">✅ Запустить 90-дневный перезапуск: оптимизация + разгон выручки. Формат реализации — запасной сценарий. Закрытие — только если точка не докажет право жить к 3 августа.</div>
+    <div class="grid-3">
+      <div class="card"><h3 class="green">🚀 Развивать</h3><p>Если выручка идёт к 2,4–2,7 млн ₽</p></div>
+      <div class="card"><h3 class="accent">🔄 Менять формат</h3><p>Если продажи буксуют, но локация нужна</p></div>
+      <div class="card"><h3 class="danger">⛔ Закрывать</h3><p>Если нет прибыли и динамики через 90 дней</p></div>
+    </div>
+    <div class="footer"><span>Финал | Решение: 90 дней действий</span><span>16</span></div>
+  </section>
+
+</main>
+
+<script>
+  (function() {
+    // График 1: Сравнение показателей "Раньше" vs "Сейчас"
+    const ctx1 = document.getElementById('financialBars')?.getContext('2d');
+    if(ctx1) {
+      new Chart(ctx1, {
+        type: 'bar',
+        data: {
+          labels: ['Кол-во чеков', 'Средний чек (₽)', 'ФОТ (%)', 'Себестоимость (%)'],
+          datasets: [
+            { label: 'Раньше (более сильный период)', data: [14500, 135, 26, 36], backgroundColor: '#38bdf8', borderRadius: 8 },
+            { label: 'Сейчас', data: [11200, 172, 34, 41], backgroundColor: '#f59e0b', borderRadius: 8 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: { legend: { position: 'top', labels: { color: '#cbd5e1' } } },
+          scales: { y: { grid: { color: '#2d3748' }, ticks: { color: '#ccc' } }, x: { ticks: { color: '#ddd' } } }
+        }
+      });
+    }
+    // График 2: Потенциал улучшения по каждому пожирателю (тыс.руб)
+    const ctx2 = document.getElementById('profitLeakChart')?.getContext('2d');
+    if(ctx2) {
+      new Chart(ctx2, {
+        type: 'bar',
+        data: {
+          labels: ['ФОТ (оптимизация)', 'Себестоимость (оптимизация)', 'Недовыручка (рост)'],
+          datasets: [{ label: 'Потенциал восстановления (тыс. ₽ / месяц)', data: [140, 160, 420], backgroundColor: '#ef4444', borderRadius: 12 }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { labels: { color: '#f1f5f9' } } },
+          scales: { y: { beginAtZero: true, title: { display: true, text: 'тыс. рублей', color: '#9ca3af' }, ticks: { color: '#ccc' } }, x: { ticks: { color: '#e2e8f0' } } }
+        }
+      });
+    }
+  })();
+</script>
+</body>
+</html>
